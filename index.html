@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>남동국가산업단지 입주업종 판단</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-2: #1A2E45;
+    --navy-3: #243B55;
+    --accent: #1E6FBF;
+    --accent-light: #E8F2FB;
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --border: #DDE3EA;
+    --text-1: #0D1B2A;
+    --text-2: #4A5568;
+    --text-3: #8A96A3;
+    --green: #16A34A; --green-bg: #F0FDF4; --green-border: #BBF7D0;
+    --red: #DC2626;   --red-bg: #FEF2F2;   --red-border: #FECACA;
+    --amber: #C05621; --amber-bg: #FFFBEB; --amber-border: #FDE68A;
+    --blue: #1D4ED8;  --blue-bg: #EFF6FF;  --blue-border: #BFDBFE;
+    --gray: #4B5563;  --gray-bg: #F9FAFB;  --gray-border: #E5E7EB;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Noto Sans KR', sans-serif;
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 1px 3px rgba(13,27,42,.08), 0 1px 2px rgba(13,27,42,.06);
+    --shadow: 0 4px 16px rgba(13,27,42,.1), 0 2px 6px rgba(13,27,42,.07);
+    --shadow-lg: 0 8px 32px rgba(13,27,42,.14), 0 4px 12px rgba(13,27,42,.08);
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text-1);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 0 24px;
+  }
+  .header-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header-badge {
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .header-title {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .header-sub {
+    color: rgba(255,255,255,.45);
+    font-size: 11px;
+    margin-top: 1px;
+    font-weight: 400;
+  }
+  .header-divider {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,.12) 0%, transparent 100%);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* ── SEARCH HERO ── */
+  .search-section {
+    background: var(--navy-2);
+    padding: 28px 24px 32px;
+  }
+  .search-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .search-label {
+    color: rgba(255,255,255,.55);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .search-input-wrap {
+    flex: 1;
+    position: relative;
+  }
+  .code-prefix {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: rgba(255,255,255,.3);
+    pointer-events: none;
+    letter-spacing: .05em;
+  }
+  #kinput {
+    width: 100%;
+    background: rgba(255,255,255,.08);
+    border: 1.5px solid rgba(255,255,255,.18);
+    border-radius: var(--radius);
+    padding: 14px 16px 14px 60px;
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: .12em;
+    outline: none;
+    transition: border-color .15s, background .15s;
+    caret-color: var(--accent);
+  }
+  #kinput::placeholder {
+    color: rgba(255,255,255,.2);
+    font-size: 14px;
+    font-family: var(--sans);
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+  #kinput:focus {
+    border-color: rgba(30,111,191,.7);
+    background: rgba(255,255,255,.11);
+  }
+  #btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0 26px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+    letter-spacing: -.01em;
+  }
+  #btn:hover { background: #185FA5; }
+  #btn:active { transform: scale(.97); }
+
+  /* example chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,.6);
+    cursor: pointer;
+    transition: background .12s, color .12s;
+    font-family: var(--sans);
+  }
+  .chip:hover { background: rgba(255,255,255,.14); color: #fff; }
+  .chip code { font-family: var(--mono); font-size: 11px; margin-right: 4px; color: rgba(255,255,255,.4); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-3);
+  }
+  .empty-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 22px;
+  }
+  .empty-state p { font-size: 14px; line-height: 1.7; }
+
+  /* ── RESULT CARD ── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .result-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: slideUp .22s ease-out;
+    margin-bottom: 12px;
+  }
+
+  /* verdict bar */
+  .verdict-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .verdict-stripe {
+    width: 5px;
+    flex-shrink: 0;
+  }
+  .verdict-content {
+    flex: 1;
+    padding: 18px 20px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .verdict-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px 5px 9px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .verdict-pill .icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .verdict-meta { flex: 1; min-width: 0; }
+  .verdict-code {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    margin-bottom: 3px;
+  }
+  .verdict-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.3;
+  }
+  .src-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-top: 6px;
+    letter-spacing: .03em;
+  }
+
+  /* body sections */
+  .card-body { padding: 0 20px 20px; }
+  .section {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+  }
+  .section:first-child { border-top: none; }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 7px;
+  }
+  .section-text {
+    font-size: 14px;
+    color: var(--text-1);
+    line-height: 1.7;
+  }
+  .basis-box {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 10px 13px;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.5;
+    border-left: 3px solid var(--border);
+  }
+  .products-box {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 10px 13px;
+    font-size: 13px;
+    color: var(--text-1);
+    line-height: 1.6;
+  }
+  .caution-box {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: var(--radius-sm);
+    padding: 10px 13px;
+    font-size: 13px;
+    color: #92400E;
+    line-height: 1.6;
+  }
+
+  /* deep-dive btn */
+  .deepdive-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: background .12s, border-color .12s, color .12s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .deepdive-btn:hover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .deepdive-btn .arr { font-size: 15px; }
+
+  /* footer */
+  footer {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 32px;
+  }
+  .footer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .footer-icon {
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--text-3);
+  }
+  .footer-text {
+    font-size: 11px;
+    color: var(--text-3);
+    line-height: 1.7;
+  }
+  .footer-text strong {
+    font-weight: 600;
+    color: var(--text-2);
+  }
+
+  /* verdict color schemes */
+  .v-ok   { --vc: var(--green); --vbg: var(--green-bg);  }
+  .v-no   { --vc: var(--red);   --vbg: var(--red-bg);    }
+  .v-cond { --vc: var(--amber); --vbg: var(--amber-bg);  }
+  .v-chk  { --vc: var(--blue);  --vbg: var(--blue-bg);   }
+  .v-err  { --vc: var(--gray);  --vbg: var(--gray-bg);   }
+
+  .verdict-stripe  { background: var(--vc); }
+  .verdict-pill    { background: var(--vbg); color: var(--vc); }
+  .verdict-pill .icon { background: var(--vc); color: #fff; }
+  .verdict-code    { color: var(--vc); }
+  .verdict-name    { color: var(--text-1); }
+  .basis-box       { border-left-color: var(--vc); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <span class="header-badge">KICOX</span>
+    <div>
+      <div class="header-title">남동국가산업단지 입주업종 판단 시스템</div>
+      <div class="header-sub">Korea Industrial Complex Corp · Namdong Industrial Complex</div>
+    </div>
+  </div>
+  <div class="header-divider"></div>
+</header>
+
+<div class="search-section">
+  <div class="search-inner">
+    <div class="search-label">KSIC 세세분류 코드 조회</div>
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <span class="code-prefix">KSIC</span>
+        <input id="kinput" type="text" maxlength="5" placeholder="5자리 코드를 입력하세요 (예: 26110)"/>
+      </div>
+      <button id="btn">판 정</button>
+    </div>
+    <div class="chips" id="exbtns"></div>
+  </div>
+</div>
+
+<main>
+  <div id="result-area">
+    <div class="empty-state">
+      <div class="empty-icon">⌕</div>
+      <p>KSIC 5자리 코드를 입력하거나<br/>위 예시 버튼을 눌러 입주 가능 여부를 확인하세요.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-card">
+    <span class="footer-icon">※</span>
+    <div class="footer-text">
+      본 판정은 <strong>남동국가산업단지 관리기본계획</strong>(산업통상자원부 고시 제2025-081호) 및
+      <strong>환경오염물질 배출시설 설치 허가(신고) 제한 세부지침</strong>(2023.6.13. 개정) 기준이며 참고용입니다.
+      최종 입주 가능 여부는 <strong>한국산업단지공단 남동지사</strong>에 확인하시기 바랍니다.
+    </div>
+  </div>
+</footer>
+
+<script>
+const DB = {
+  "05100":["석탄 광업","무연탄, 갈탄, 석탄 분말",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항 (공해유발 업종)",null],
+  "07290":["기타 비금속광물 광업","규석, 규사, 고령토, 석영, 장석",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항 (공해유발 업종)",null],
+  "08000":["광업 지원 서비스업","시추, 채굴 지원장비 서비스",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항 (공해유발 업종)",null],
+  "10111":["육류 도축업","소·돼지 도체, 지육, 내장, 부산물",true,"불가","공해유발·용수다소비 업종 (도축업)","배출시설 지침 2항 / 관리기본계획 가)항",null],
+  "10112":["가금류 도축업","닭·오리 도체, 분할육, 훈제품",true,"불가","공해유발·용수다소비 업종 (도축업)","배출시설 지침 2항 / 관리기본계획 가)항",null],
+  "10611":["곡물 도정업","백미, 현미, 보리쌀, 도정 부산물(쌀겨)",true,"불가","공해유발·용수다소비 업종 (곡물 도정)","배출시설 지침 2항 / 관리기본계획 가)항",null],
+  "10612":["곡물 제분업","밀가루, 강력분, 박력분, 옥수수 분말",true,"불가","공해유발·용수다소비 업종 (곡물 제분)","배출시설 지침 2항 / 관리기본계획 가)항",null],
+  "13401":["솜·실 염색 가공업","염색사, 형광 처리사, 방염사",true,"조건부가능","염색업종으로 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "13402":["직물·의복류 염색 가공업","염색 원단, 날염 직물, 방수·발수 가공 원단",true,"조건부가능","염색업종으로 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "13403":["날염 가공업","날염 원단, 전사 프린팅 원단, 스크린 날염 제품",true,"조건부가능","염색업종으로 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "13409":["섬유제품 마무리 가공업","방축 원단, 방염 원단, 형광증백 처리 원단",true,"조건부가능","염색업종으로 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "15110":["모피 및 가죽 제조업","피혁, 원피 무두질 제품, 스웨이드, 누벅 가죽",true,"조건부가능","피혁업종으로 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "19101":["코크스 및 관련제품 제조업","코크스, 석탄가스, 콜타르, 벤젠 원료",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항",null],
+  "19102":["연탄 및 기타 석탄 가공품 제조업","연탄, 조개탄, 무연탄 성형연료",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항",null],
+  "19229":["기타 석유 정제물 재처리업","재생 윤활유, 재처리 연료유",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항",null],
+  "20111":["석유화학계 기초화학물질 제조업","에틸렌, 프로필렌, 부타디엔, 벤젠, 자일렌",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항 (38개 유해물질 배출업종)",null],
+  "20112":["천연수지·나무 화학물질 제조업","로진(송진), 테레빈유, 목초액, 목탄",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20119":["석탄화학계 유기화학물질 제조업","아세틸렌, 나프탈렌, 콜타르 유도체",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20121":["산업용 가스 제조업","질소, 산소, 아르곤, 수소, 이산화탄소, 아세틸렌",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20129":["기타 기초 무기화학물질 제조업","황산, 염산, 가성소다, 소다회, 암모니아",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20131":["무기 안료용 금속 산화물 제조업","이산화티타늄(TiO₂), 산화아연, 적산화철, 군청",true,"조건부가능","염·안료 업종으로 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "20132":["염료·조제 무기 안료 제조업","합성염료, 유기안료, 형광증백제, 분산염료",true,"조건부가능","염·안료 업종으로 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "20201":["합성고무 제조업","SBR, NBR, BR, EPDM, 실리콘 고무",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20202":["합성수지 및 플라스틱물질 제조업","PE, PP, PVC, ABS, PS, PET 수지 원료 펠릿",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20203":["혼성·재생 플라스틱 소재 제조업","재생 PE, PP 펠릿, 복합수지 컴파운드",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20311":["질소·인산·칼리질 화학비료 제조업","요소비료, 황산암모늄, 과인산석회, 염화칼리",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20312":["복합비료 및 기타 화학비료 제조업","NPK 복합비료, 완효성 비료",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20313":["유기질 비료 및 상토 제조업","퇴비, 유기질 비료, 원예용 상토",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20321":["화학살균·살충제 제조업","농약, 제초제, 살충제, 살균제 원제",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20322":["생물 살균·살충제 제조업","미생물농약, BT제, 천연 살충성분 제제",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20411":["일반용 도료 및 관련제품 제조업","건축용 페인트, 자동차용 도료, 바니시, 에나멜",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20412":["요업용 도포제 제조업","도자기 유약, 법랑, 유리 프릿, 세라믹 코팅제",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20413":["인쇄 잉크 및 회화용 물감 제조업","오프셋 잉크, 그라비아 잉크, 수성 잉크, 유화물감",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20491":["감광 재료 및 관련 화학제품 제조업","포토레지스트, 현상액, 정착액, 감광필름",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20492":["가공 및 정제염 제조업","식용 정제소금, 공업용 염화나트륨",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20493":["접착제 및 젤라틴 제조업","에폭시 접착제, 아크릴 접착제, 핫멜트, 젤라틴",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20494":["화약 및 불꽃제품 제조업","산업용 폭약, 뇌관, 기폭장치, 불꽃놀이 제품",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "20499":["기타 화학제품 제조업","계면활성제, 촉매, 산업용 세제 등 기타 화학제품",true,"불가","특정유해물질·VOCs 배출 업종","배출시설 지침 2항",null],
+  "23311":["시멘트 제조업","포틀랜드시멘트, 고로슬래그 시멘트, 백시멘트",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항",null],
+  "23321":["비내화 모르타르 제조업","시멘트 모르타르, 석고 모르타르, 타일 줄눈재",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항",null],
+  "23322":["레미콘 제조업","레디믹스트 콘크리트, 현장 타설용 콘크리트",true,"불가","공해유발·용수다소비 업종 (레미콘)","관리기본계획 가)1)항 / 배출시설 지침 2항",null],
+  "23324":["콘크리트 타일·기와·벽돌 제조업","콘크리트 블록, 보도블록, 기와, 벽돌",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항",null],
+  "23325":["콘크리트 관·구조용 콘크리트제품","콘크리트 파일, 전주, U형 수로, 콘크리트관",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항",null],
+  "23329":["기타 콘크리트 제품 제조업","경계석, 맨홀 뚜껑, 방음벽 패널",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항",null],
+  "23991":["아스팔트 콘크리트 및 혼합제품","아스팔트 콘크리트(아스콘), 아스팔트 포장재",true,"불가","공해유발·용수다소비 업종 (아스콘)","관리기본계획 가)1)항 / 배출시설 지침 2항",null],
+  "23999":["기타 비금속 광물제품 제조업","연마재, 내화물, 미분탄 등 기타 비금속 가공품",true,"불가","공해유발·용수다소비 업종","배출시설 지침 2항",null],
+  "24211":["동 제련·정련 및 합금 제조업","전기동 잉곳, 황동봉, 청동판, 구리 합금재",true,"조건부가능","비철금속 제련업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "24212":["알루미늄 제련·정련 및 합금 제조업","알루미늄 잉곳, 알루미늄 합금재, 주조용 알루미늄",true,"조건부가능","비철금속 제련업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "24213":["연·아연 제련·정련 및 합금 제조업","아연괴, 연괴(납), 아연 합금재",true,"조건부가능","비철금속 제련업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "24219":["기타 비철금속 제련·정련 및 합금","니켈, 티타늄, 마그네슘 잉곳 및 합금재",true,"조건부가능","비철금속 제련업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "24311":["선철 주물 주조업","회주철 주물, 구상흑연주철(FCD), 주철 밸브·파이프",true,"조건부가능","주물업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "24312":["강 주물 주조업","탄소강 주물, 합금강 주물, 스테인리스 주물 부품",true,"조건부가능","주물업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "24321":["알루미늄 주물 주조업","알루미늄 다이캐스팅 부품, 알루미늄 사형주물",true,"조건부가능","주물업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "24322":["동 주물 주조업","황동 다이캐스팅, 청동 주물, 동합금 베어링 메탈",true,"조건부가능","주물업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "24329":["기타 비철금속 주조업","아연 다이캐스팅, 주석 합금 주물, 마그네슘 주물",true,"조건부가능","주물업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "25922":["도금업","전기도금(니켈·크롬·금·은), 무전해도금, 용융아연도금",true,"조건부가능","도금업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "25923":["도장 및 기타 피막 처리업","금속 도장, 분체도장, 알루마이트, PVD·CVD 코팅",true,"조건부가능","도장·피막 처리업종이나 환경인허가기관 사전협의 통과 시 입주 가능","관리기본계획 가)2)항 / 배출시설 지침 2항","환경관련 인허가기관과 사전협의하여 환경관련 법령에 적합한 경우에만 입주 가능합니다."],
+  "26221":["인쇄회로기판용 적층판 제조업","동박적층판(CCL), FR-4 원판, 고속통신용 저손실 원판",true,"불가","특정유해물질·VOCs 배출 업종 (PCB 원자재)","배출시설 지침 2항",null],
+  "26222":["경성 인쇄회로기판 제조업","리지드 PCB, 다층기판(MLB), 고밀도배선기판(HDI)",true,"불가","특정유해물질·VOCs 배출 업종 (PCB 제조)","배출시설 지침 2항",null],
+  "26223":["연성 및 기타 인쇄회로기판 제조업","플렉시블 PCB(FPCB), 리지드-플렉스 복합 PCB",true,"불가","특정유해물질·VOCs 배출 업종 (PCB 제조)","배출시설 지침 2항",null],
+  "26224":["전자 부품 실장기판 제조업","SMT 실장 완성기판, 모듈 PCB, 전장용 실장기판",true,"불가","특정유해물질·VOCs 배출 업종 (PCB 실장)","배출시설 지침 2항",null],
+  "38312":["금속류 원료 재생업","재생 고철, 비철금속 스크랩, 알루미늄 재생괴",true,"불가","공해유발·용수다소비 업종 (원료재생)","배출시설 지침 2항",null],
+  "38322":["비금속류 원료 재생업","재생 플라스틱 펠릿, 재생 고무, 재생 유리 분말",true,"불가","공해유발·용수다소비 업종 (원료재생)","배출시설 지침 2항",null],
+  "49301":["일반화물자동차 운송업","화물 운송 서비스 (일반·탱크·특수 화물)","조건부가능","조건부가능","창고·운송업은 부지면적 3,300㎡ 이상 조건 충족 시 입주 가능","관리기본계획 나.(1) 다)항 (KSIC 49301)","부지면적 3,300㎡ 이상 조건을 반드시 충족해야 합니다."],
+  "49302":["개별화물자동차 운송업","개인 화물 운송 서비스","조건부가능","조건부가능","창고·운송업은 부지면적 3,300㎡ 이상 조건 충족 시 입주 가능","관리기본계획 나.(1) 다)항 (KSIC 49302)","부지면적 3,300㎡ 이상 조건을 반드시 충족해야 합니다."],
+  "49303":["용달화물자동차 운송업","소형화물·이삿짐 운송 서비스","조건부가능","조건부가능","창고·운송업은 부지면적 3,300㎡ 이상 조건 충족 시 입주 가능","관리기본계획 나.(1) 다)항 (KSIC 49303)","부지면적 3,300㎡ 이상 조건을 반드시 충족해야 합니다."],
+  "52101":["일반 창고업","일반화물 보관·입출고 서비스","조건부가능","조건부가능","창고업은 부지면적 3,300㎡ 이상 조건 충족 시 입주 가능","관리기본계획 나.(1) 다)항 (KSIC 52101)","부지면적 3,300㎡ 이상 조건을 반드시 충족해야 합니다."],
+  "52102":["냉장·냉동 창고업","식품·의약품 냉장·냉동 보관 서비스","조건부가능","조건부가능","창고업은 부지면적 3,300㎡ 이상 조건 충족 시 입주 가능","관리기본계획 나.(1) 다)항 (KSIC 52102)","부지면적 3,300㎡ 이상 조건을 반드시 충족해야 합니다."],
+  "52109":["기타 창고업","위험물 보관, 야외 적치장, 기타 보관 서비스","조건부가능","조건부가능","창고업은 부지면적 3,300㎡ 이상 조건 충족 시 입주 가능","관리기본계획 나.(1) 다)항 (KSIC 52109)","부지면적 3,300㎡ 이상 조건을 반드시 충족해야 합니다."],
+  "68112":["주거용 건물 임대업","공장·사무실·지식산업센터 임대 서비스",false,"가능","입주 가능 업종으로 명시","관리기본계획 나.(1) 마)항 임대업 (KSIC 68112)","공장설립 완료신고 또는 사업개시신고 이후에 신청 가능합니다."],
+  "68122":["주거용 건물 개발·공급업","지식산업센터 분양·공급 서비스",false,"가능","지식산업센터 설립자에 한해 입주 가능","관리기본계획 나.(1) 마)항 공급업 (KSIC 68122)","산업집적법 제28조의2에 따른 지식산업센터 설립자에 한합니다."],
+  "69100":["법무 서비스업","법률 자문, 소송 대리, 법무 컨설팅 서비스",false,"가능","산업집적법 시행령에 따른 입주 가능 업종","관리기본계획 나.(1) 거)항",null],
+  "69200":["회계 및 세무 서비스업","회계감사, 세무신고 대리, 기장 서비스",false,"가능","산업집적법 시행령에 따른 입주 가능 업종","관리기본계획 나.(1) 너)항",null],
+  "95210":["자동차 종합 수리업","엔진·변속기·차체 수리, 종합 정비 서비스",false,"가능","산업집적법 시행령에 따른 입주 가능 업종","관리기본계획 나.(1) 하)항",null],
+  "95220":["자동차 전문 수리업","엔진·전장·판금 전문 수리 서비스",false,"가능","산업집적법 시행령에 따른 입주 가능 업종","관리기본계획 나.(1) 하)항",null],
+  "95230":["모터사이클 수리업","오토바이·스쿠터 정비·수리 서비스",false,"가능","산업집적법 시행령에 따른 입주 가능 업종","관리기본계획 나.(1) 하)항",null],
+  "01123":["엽채류 재배업","상추, 배추, 시금치, 쌈채소 (수직농장·식물공장)",false,"가능","수직농장·식물공장 설치·운영 가능 (남동산단 특이사항)","관리기본계획 나.(1) 러)항 (KSIC 01123)","산업집적법 시행령 제6조 제5항 제7의2호에 따른 수직농장·식물공장 시설에 한합니다."],
+  "01151":["버섯 재배업","느타리버섯, 팽이버섯, 표고버섯 (수직농장·식물공장)",false,"가능","수직농장·식물공장 설치·운영 가능 (남동산단 특이사항)","관리기본계획 나.(1) 러)항 (KSIC 01151)","산업집적법 시행령 제6조 제5항 제7의2호에 따른 수직농장·식물공장 시설에 한합니다."],
+};
+
+const MFG_PRODUCTS = {
+  "10":"육류·수산·낙농·음료 등 식료품","11":"맥주·소주·음료·생수·주스","12":"담배 제품",
+  "13":"면·모·화섬 직물, 편직물, 부직포","14":"의복, 패딩, 점퍼, 유니폼",
+  "16":"합판, MDF, 파티클보드, 목재 가구","17":"종이, 골판지, 포장재, 화장지","18":"인쇄물, 책, 출판물",
+  "21":"의약품(완제의약품, 바이오의약품, 한약)","22":"타이어, 고무 성형품, 플라스틱 성형품, 포장재",
+  "24":"철강 압연재, H형강, 철근, 냉연강판","25":"금속 구조물, 볼트·너트, 스프링, 금속 부품",
+  "26":"반도체, 디스플레이, 전자부품, 통신장비, 컴퓨터","27":"정밀기기, 의료기기, 광학렌즈, 계측장비",
+  "28":"전동기, 변압기, 차단기, 배전반, 전선","29":"공작기계, 건설기계, 산업용 로봇, 유압장비",
+  "30":"자동차, 자동차 부품, 선박, 항공기 부품","31":"가구, 매트리스",
+  "32":"귀금속, 스포츠용품, 완구, 의료기기","33":"산업기계 수리·재제조 서비스",
+};
+
+const EXAMPLES = [
+  {code:"26110",label:"반도체"},
+  {code:"28920",label:"공작기계"},
+  {code:"24311",label:"선철주물"},
+  {code:"25922",label:"도금"},
+  {code:"20411",label:"도료"},
+  {code:"26222",label:"PCB"},
+  {code:"52101",label:"창고업"},
+  {code:"62010",label:"소프트웨어"},
+];
+
+const VERDICT = {
+  "가능":      {cls:"v-ok",  ic:"✓", lb:"입주 가능"},
+  "불가":      {cls:"v-no",  ic:"✕", lb:"입주 불가"},
+  "조건부가능":{cls:"v-cond",ic:"△", lb:"조건부 가능"},
+  "확인필요":  {cls:"v-chk", ic:"?", lb:"확인 필요"},
+  "오류":      {cls:"v-err", ic:"!", lb:"입력 오류"},
+};
+
+// Build chips
+const exEl = document.getElementById("exbtns");
+EXAMPLES.forEach(e => {
+  const b = document.createElement("button");
+  b.className = "chip";
+  b.innerHTML = `<code>${e.code}</code>${e.label}`;
+  b.onclick = () => { document.getElementById("kinput").value = e.code; run(); };
+  exEl.appendChild(b);
+});
+
+function judge(code) {
+  if (!code || code.length !== 5 || !/^\d{5}$/.test(code))
+    return {result:"오류",name:null,products:null,summary:"5자리 숫자 코드를 입력하세요",reason:"",basis:"",caution:null,src:null};
+
+  if (DB[code]) {
+    const [name,products,,result,reason,basis,caution] = DB[code];
+    return {result,name,products,summary:name,reason,basis,caution,
+      src: DB[code][2]===true && result!=="조건부가능" ? "지침" : null};
+  }
+
+  const p2 = code.slice(0,2);
+  const products = MFG_PRODUCTS[p2] || null;
+  const mfgSet = ["10","11","12","13","14","16","17","18","21","22","24","25","26","27","28","29","30","31","32","33"];
+
+  if (mfgSet.includes(p2))
+    return {result:"가능",name:null,products,summary:`제조업 ${code}`,
+      reason:`제조업(KSIC 대분류 C) 업종으로 관리기본계획상 전 제조업 입주 허용 대상입니다. 명시적 제한 업종(공해유발·용수다소비·유해물질 배출 63개 업종)에 해당하지 않습니다.`,
+      basis:"관리기본계획 나.(1) 가)항 (한국표준산업분류상 전 제조업)",caution:null,src:null};
+
+  if (p2==="20")
+    return {result:"확인필요",name:null,products:"화학물질 또는 화학제품 (업종별 상이)",summary:`화학제품 ${code}`,
+      reason:"화학물질·화학제품 제조업(대분류 20) 계열입니다. 특정유해물질·지정악취물질·VOCs 배출 여부에 따라 배출시설 설치가 제한될 수 있으며 사전에 환경관련 인허가기관과 협의가 필요합니다.",
+      basis:"배출시설 허가제한 지침 1항 (특정유해물질 등 사용·배출 신규시설 제한)",
+      caution:"63개 지침 제한업종 외라도 특정대기유해물질(35종)·특정수질유해물질(32종)·지정악취물질(22종)·VOCs(37종) 배출 시 신규 배출시설 설치 허가가 제한됩니다.",src:"지침"};
+
+  if (["58","59","60","61","62","63"].includes(p2))
+    return {result:"가능",name:null,products:"소프트웨어, IT서비스, 데이터 처리, 정보 콘텐츠",summary:`정보통신업 ${code}`,
+      reason:"정보통신산업 및 지식산업(대분류 J)에 해당하여 입주 가능합니다.",
+      basis:"관리기본계획 나.(1) 나)항 (지식산업 및 정보통신산업)",caution:null,src:null};
+
+  if (["69","70","71","72","73","74"].includes(p2))
+    return {result:"확인필요",name:null,products:"전문 서비스, 연구개발, 기술 자문 등",summary:`전문서비스업 ${code}`,
+      reason:"전문·과학·기술 서비스업 일부는 지식산업으로 입주 가능하나, 산업집적법상 지식산업 해당 여부를 관리기관에 확인이 필요합니다.",
+      basis:"관리기본계획 나.(1) 나)항 또는 머)항",
+      caution:"관리기관(한국산업단지공단 남동지사)에 지식산업 해당 여부를 직접 확인하시기 바랍니다.",src:null};
+
+  return {result:"확인필요",name:null,products:null,summary:code,
+    reason:"해당 업종은 관리기본계획의 명시적 허용·제한 목록에 포함되지 않습니다. 관리기관의 별도 확인이 필요합니다.",
+    basis:"관리기본계획 나.(1) 머)항 (관리권자 승인 대상 가능성)",
+    caution:"한국산업단지공단 남동지사에 입주 가능 여부를 직접 문의하시기 바랍니다.",src:null};
+}
+
+function run() {
+  const code = document.getElementById("kinput").value.trim();
+  const p = judge(code);
+  const v = VERDICT[p.result] || VERDICT["확인필요"];
+
+  const srcBadge = p.src === "지침"
+    ? `<span class="src-badge" style="background:#FEE2E2;color:#B91C1C">배출시설 지침 적용</span>`
+    : "";
+
+  const nameDisplay = p.name
+    ? `<div class="verdict-name">${p.name}</div>`
+    : `<div class="verdict-name" style="color:#6B7280">${p.summary}</div>`;
+
+  const sections = [];
+
+  if (p.reason) sections.push(`
+    <div class="section">
+      <div class="section-label">판정 근거</div>
+      <div class="section-text">${p.reason}</div>
+    </div>`);
+
+  if (p.basis) sections.push(`
+    <div class="section">
+      <div class="section-label">적용 조항</div>
+      <div class="basis-box">${p.basis}</div>
+    </div>`);
+
+  if (p.products) sections.push(`
+    <div class="section">
+      <div class="section-label">주요 생산품 예시</div>
+      <div class="products-box">${p.products}</div>
+    </div>`);
+
+  if (p.caution) sections.push(`
+    <div class="section">
+      <div class="section-label">주의사항</div>
+      <div class="caution-box">${p.caution}</div>
+    </div>`);
+
+  document.getElementById("result-area").innerHTML = `
+<div class="result-card">
+  <div class="verdict-bar ${v.cls}">
+    <div class="verdict-stripe"></div>
+    <div class="verdict-content">
+      <div class="verdict-pill">
+        <span class="icon">${v.ic}</span>${v.lb}
+      </div>
+      <div class="verdict-meta">
+        <div class="verdict-code">KSIC ${code}</div>
+        ${nameDisplay}
+        ${srcBadge}
+      </div>
+    </div>
+  </div>
+  ${sections.length ? `<div class="card-body">${sections.join("")}</div>` : ""}
+</div>
+<button class="deepdive-btn" onclick="alert('이 기능은 Claude 대화창에서 사용 가능합니다.')">
+  <span>이 업종 심화 검토 요청</span>
+  <span class="arr">↗</span>
+</button>`;
+}
+
+document.getElementById("btn").onclick = run;
+document.getElementById("kinput").addEventListener("keydown", e => { if(e.key==="Enter") run(); });
+</script>
+</body>
+</html>
